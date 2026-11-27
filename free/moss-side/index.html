@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moss Side Loop Kit (Free)</title>
+<meta property="og:title" content="FREE Nemzzz Loop Kit - Moss Side"><meta property="og:image" content="cover.jpg">
+<style>
+body{margin:0;background:#0f0f10;color:#e8e8ea;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:440px;margin:0 auto;padding:32px 16px;text-align:center}
+img{width:100%;border-radius:8px}h1{font-size:22px;margin:18px 0 4px}p{color:#a0a0a8;margin:0 0 20px}
+a.b{display:block;padding:14px;margin:10px 0;border-radius:8px;border:1px solid #333;color:#e8e8ea;text-decoration:none;font-weight:600}
+a.b.done{border-color:#3a7d44;color:#8fd19e}a.b.done::after{content:" ✓"}
+a#dl{background:#e8e8ea;color:#0f0f10}a#dl.off{background:#222;color:#666;pointer-events:none}
+small{color:#666;display:block;margin-top:18px}
+</style></head><body><main>
+<img src="cover.jpg" alt="Moss Side loop kit cover">
+<h1>Nemzzz Loop Kit "Moss Side" (FREE)</h1>
+<p>8 dark hoodtrap loops, MP3, labelled with BPM and key.</p>
+<a class="b" id="sub" target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCo268E9-FT9aHDKgv85zxpA?sub_confirmation=1">1. Subscribe to Loopo Beats</a>
+<a class="b" id="like" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=NyIrQwYRGPc">2. Like the video</a>
+<a class="b off" id="dl" href="https://drive.usercontent.google.com/download?id=1DtFqSOhKGMuC2fNi5_2k-0cKwdN0Qu2x&amp;export=download">Download the free kit</a>
+<small>Read the license in the download before you release anything. Full kit with all loops as WAVs: <a style="color:#a0a0a8" href="https://www.beatstars.com/loopobeats09/sound-kits/282115">BeatStars</a></small>
+</main><script>
+// ponytail: honor-system gate (can't see a viewer's like/sub without their Google sign-in + a verified OAuth app)
+const k="mossside-gate",st=(()=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}})();
+function draw(){for(const id of["sub","like"])document.getElementById(id).classList.toggle("done",!!st[id]);document.getElementById("dl").classList.toggle("off",!(st.sub&&st.like))}
+for(const id of["sub","like"])document.getElementById(id).addEventListener("click",()=>{st[id]=1;try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}setTimeout(draw,1500)});
+draw();
+</script></body></html>
