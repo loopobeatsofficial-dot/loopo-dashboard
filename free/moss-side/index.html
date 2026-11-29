@@ -18,9 +18,14 @@ small{color:#666;display:block;margin-top:18px}
 <a class="b off" id="dl" href="https://drive.usercontent.google.com/download?id=1DtFqSOhKGMuC2fNi5_2k-0cKwdN0Qu2x&amp;export=download">Download the free kit</a>
 <small>Read the license in the download before you release anything. Full kit with all loops as WAVs: <a style="color:#a0a0a8" href="https://www.beatstars.com/loopobeats09/sound-kits/282115">BeatStars</a></small>
 </main><script>
-// ponytail: honor-system gate (can't see a viewer's like/sub without their Google sign-in + a verified OAuth app)
-const k="mossside-gate",st=(()=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}})();
+// ponytail: honor-system gate (can't see a viewer's like/sub without their Google sign-in + a verified OAuth app).
+// Counts: one per browser per step, on abacus (free, no account, no viewer data). `loopkit yt gate` compares them with YouTube's real likes/subs.
+const k="mossside-gate",C="https://abacus.jasoncameron.dev/hit/loopobeats-gate-q7x2/mossside-",
+st=(()=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}}
+function count(ev){if(st["n_"+ev])return;st["n_"+ev]=1;save();fetch(C+ev,{keepalive:true,mode:"cors"}).catch(()=>{})}
 function draw(){for(const id of["sub","like"])document.getElementById(id).classList.toggle("done",!!st[id]);document.getElementById("dl").classList.toggle("off",!(st.sub&&st.like))}
-for(const id of["sub","like"])document.getElementById(id).addEventListener("click",()=>{st[id]=1;try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}setTimeout(draw,1500)});
-draw();
+for(const id of["sub","like"])document.getElementById(id).addEventListener("click",()=>{st[id]=1;save();count(id);setTimeout(draw,1500)});
+document.getElementById("dl").addEventListener("click",()=>count("download"));
+count("view");draw();
 </script></body></html>
